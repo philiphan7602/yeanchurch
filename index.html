@@ -119,6 +119,8 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
 .rr-empty{margin:0;font-size:17px;line-height:1.8}
 .blogbtn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;margin:0 18px 18px;border-radius:14px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none;font-size:16px}
 .home{border:1.5px dashed var(--accent);background:light-dark(#fbf7ec,#22261c)}
+.addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:15px}
+.addr b{overflow-wrap:normal;word-break:normal}
 .how{margin:10px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}.how li{padding:3px 0}.how b{color:var(--ink);margin-right:6px}
 .sample{margin:16px 20px 0;font-size:13px;color:var(--soft);text-align:center}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
@@ -172,8 +174,9 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
   <a class="video" id="evVideo" target="_blank" rel="noopener"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><b>영상으로 보는 전도</b><small>YouTube에서 보기</small></span></a>
   <div class="box"><h3>예배 시간 안내</h3><ul class="times" id="times"></ul></div>
   <div class="box" id="offer"><h3>헌금 안내</h3><div class="acct"><div><small style="color:var(--soft)" id="bank"></small><br><b id="acctNo"></b></div><button class="btn" type="button" id="copyAcct">계좌 복사</button></div></div>
-  <div class="box home"><h3>주보를 홈 화면에 추가하세요</h3><p style="margin:0">링크를 크롬이나 사파리로 열고 메뉴에서 <b>'홈 화면에 추가'</b>를 누르시면 됩니다. 카톡에서 열었을 때는 <b>'다른 브라우저로 열기'</b>를 먼저 눌러 주세요.</p>
-   <ul class="how"><li><b>안드로이드</b> 크롬 오른쪽 위 ⋮ → 홈 화면에 추가</li><li><b>아이폰</b> 사파리 아래쪽 공유 버튼 → 홈 화면에 추가</li></ul></div>
+  <div class="box home"><h3>주보를 앱처럼 설치하세요</h3><p style="margin:0">아래 주소를 크롬이나 사파리로 열면 <b>예안교회 아이콘</b>으로 홈 화면에 설치할 수 있습니다. 카톡에서 열었을 때는 <b>'다른 브라우저로 열기'</b>를 먼저 눌러 주세요.</p>
+   <p class="addr"><b>philiphan7602.github.io/<wbr>yeanchurch</b><button class="btn" type="button" id="copyHome">주소 복사</button></p>
+   <ul class="how"><li><b>안드로이드</b> 크롬 오른쪽 위 ⋮ → <b>앱 설치</b> (없으면 홈 화면에 추가)</li><li><b>아이폰</b> 사파리 아래쪽 공유 버튼 → 홈 화면에 추가</li></ul></div>
   </div>
  </section>
 
@@ -324,6 +327,7 @@ const copy=async s=>{try{await navigator.clipboard.writeText(s);return true}catc
 const copyAcct=async()=>toast(await copy(C.bank+' '+C.acct)?'계좌번호를 복사했어요':C.bank+' '+C.acct);
 $('copyAcct').addEventListener('click',copyAcct);
 document.addEventListener('click',e=>{if(e.target.closest('[data-copy="acct"]'))copyAcct()});
+$('copyHome').addEventListener('click',async()=>toast(await copy(link)?'주보 주소를 복사했어요':link));
 $('dShare').addEventListener('click',async()=>toast(await copy(link)?'주보 링크를 복사했어요. 카톡에 붙여 넣으세요':link));
 
 /* 교독문 팝업 */
