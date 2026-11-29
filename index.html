@@ -260,7 +260,7 @@ const C={
  bank:'국민은행',acct:'459601-01-666420',
  evVideo:'https://youtu.be/KRCvBRKQuWg?si=WZohB8aCR1D1yeS3',
  youtube:'https://www.youtube.com/channel/UCyukIGbOLsH9zf8AX5Nzn6w',
- podcast:'',
+ podcast:'https://blog.naver.com/philiphan7602/224496925762',
  readingVideo:'https://blog.naver.com/philiphan7602/224492955125',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
  map:'https://map.naver.com/p/search/'+encodeURIComponent('서울 강서구 금낭화로 55 예안교회'),
  kakao:'https://open.kakao.com/o/suxp5IYi',
@@ -318,7 +318,7 @@ $('summary').innerHTML=B.sermon.summary.map(t=>`<p>${esc(t)}</p>`).join('');
 $('qList').innerHTML=B.questions.map(q=>`<li>${esc(q)}</li>`).join('');
 $('practice').textContent=B.practice;
 $('yt').href=C.youtube;
-if(C.podcast){const p=$('podcast');const a=document.createElement('a');a.href=C.podcast;a.target='_blank';a.rel='noopener';a.innerHTML='팟캐스트<small>설교 듣기</small>';p.replaceWith(a)}
+if(C.podcast){const p=$('podcast');const a=document.createElement('a');a.href=C.podcast;a.target='_blank';a.rel='noopener';a.innerHTML='팟캐스트<small>이번 주 말씀 듣기 ↗</small>';p.replaceWith(a)}
 $('dMap').href=C.map;$('dKakao').href=C.kakao;$('dCard').href=C.card;
 
 const link=C.url.startsWith('http')?C.url:location.href;
