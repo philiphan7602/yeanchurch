@@ -122,6 +122,9 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
 .addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--card);font-size:15px}
 .addr b{overflow-wrap:normal;word-break:normal}
 .how{margin:10px 0 0;padding:0;list-style:none;font-size:15px;color:var(--soft)}.how li{padding:3px 0}.how b{color:var(--ink);margin-right:6px}
+.pod{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px;padding:12px;border-radius:16px;background:var(--deep);color:#fff;text-decoration:none}
+.pod img{width:112px;height:112px;border-radius:12px;display:block;object-fit:cover}
+.pod small{display:block;color:var(--gold);font-size:13px}.pod b{display:block;font-size:19px;margin:2px 0}.pod em{display:block;font-style:normal;font-size:14px;color:#cfe3da}.pod i{display:inline-block;margin-top:8px;font-style:normal;font-size:14px;font-weight:700;color:var(--gold)}
 .sample{margin:16px 20px 0;font-size:13px;color:var(--soft);text-align:center}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 .dock nav{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -197,8 +200,8 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
   <div class="card">
   <ol class="q" id="qList"></ol>
   <div class="box"><h3>이번 주 실천</h3><p style="margin:0" id="practice"></p></div>
-  <div class="media">
-   <span class="soon" id="podcast">팟캐스트<small>곧 열립니다</small></span>
+  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em>끊을 수 없습니다 · 로마서 8:31-39</em><i>재생하러 가기 ↗</i></span></a>
+  <div class="media" style="grid-template-columns:1fr">
    <a id="yt" target="_blank" rel="noopener">담임목사 유튜브<small>설교·찬양 영상</small></a>
   </div>
   </div>
@@ -316,7 +319,7 @@ $('summary').innerHTML=B.sermon.summary.map(t=>`<p>${esc(t)}</p>`).join('');
 $('qList').innerHTML=B.questions.map(q=>`<li>${esc(q)}</li>`).join('');
 $('practice').textContent=B.practice;
 $('yt').href=C.youtube;
-if(C.podcast){const p=$('podcast');const a=document.createElement('a');a.href=C.podcast;a.target='_blank';a.rel='noopener';a.innerHTML='팟캐스트<small>이번 주 말씀 듣기 ↗</small>';p.replaceWith(a)}
+if(C.podcast){$('podcast').href=C.podcast}else{$('podcast').removeAttribute('href');$('podcast').querySelector('i').textContent='곧 열립니다'}
 $('dMap').href=C.map;$('dKakao').href=C.kakao;$('dCard').href=C.card;
 
 const link=C.url.startsWith('http')?C.url:location.href;
