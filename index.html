@@ -105,6 +105,7 @@ details[open] .row b::after{content:" ▴"}
 .h3{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-size:18px}
 .songs{margin:6px 0 2px;padding-left:20px;color:var(--teal-ink);font-size:15px;font-weight:600;line-height:1.6}
 .songs li::marker{color:var(--accent)}
+.full{display:block;margin-top:12px;font:600 15px "IBM Plex Sans KR",sans-serif;color:var(--teal-ink)}
 .rowbtn{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .pop{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--teal);color:var(--gold);font-size:12px;font-weight:700;vertical-align:2px}
 dialog#rrDlg{width:min(92vw,560px);max-height:84vh;padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);overflow:hidden;display:none;flex-direction:column}
@@ -200,7 +201,7 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
   <div class="card">
   <ol class="q" id="qList"></ol>
   <div class="box"><h3>이번 주 실천</h3><p style="margin:0" id="practice"></p></div>
-  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em>끊을 수 없습니다 · 로마서 8:31-39</em><i>재생하러 가기 ↗</i></span></a>
+  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em id="podSub">끊어질지라도 · 로마서 9:1-18</em><i>재생하러 가기 ↗</i></span></a>
   <div class="media" style="grid-template-columns:1fr">
    <a id="yt" target="_blank" rel="noopener">담임목사 유튜브<small>설교·찬양 영상</small></a>
   </div>
@@ -226,33 +227,28 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
 /* ===== 매주 바꾸는 내용 ===== */
 const B={
  issueBase:{date:'2026-11-29',no:1},          // 이 날짜의 주보가 제 몇 호인지
- verse:{text:'우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라.',ref:'로마서 8:39'},
- sermon:{title:'끊을 수 없습니다',
-  summary:['우리는 흔히 내가 하나님을 꽉 붙들어야 한다고 생각합니다. 그래서 믿음이 식는 날이면 그 끈이 끊어질까 두려워합니다. 환난과 곤고와 칼 앞에서, 고난은 마치 사랑이 없다는 증거처럼 보이기도 합니다.',
-   '그러나 바울은 우리의 형편이 아니라 이미 지나간 한 사건을 가리킵니다. 자기 아들을 아끼지 아니하시고 내어 주신 하나님이십니다. 가장 귀한 것을 이미 주신 분께서 그보다 작은 것을 아끼시겠습니까. 그 아들은 지금도 하나님 우편에서 우리를 위하여 간구하고 계십니다.',
-   '그러므로 승리는 고난을 피하는 것이 아니라 그 한가운데를 통과하는 것입니다. 사망도 생명도, 현재 일도 장래 일도 우리를 그 사랑에서 끊지 못합니다. 우리를 붙들고 있는 것은 우리의 손이 아닙니다.'],ref:'로마서 8:31-39',preacher:'한창수 목사',
-  text:[[31,'그런즉 이 일에 대하여 우리가 무슨 말 하리요 만일 하나님이 우리를 위하시면 누가 우리를 대적하리요'],
-        [32,'자기 아들을 아끼지 아니하시고 우리 모든 사람을 위하여 내주신 이가 어찌 그 아들과 함께 모든 것을 우리에게 주시지 아니하겠느냐'],
-        [33,'누가 능히 하나님께서 택하신 자들을 고발하리요 의롭다 하신 이는 하나님이시니'],
-        [34,'누가 정죄하리요 죽으실 뿐 아니라 다시 살아나신 이는 그리스도 예수시니 그는 하나님 우편에 계신 자요 우리를 위하여 간구하시는 자시니라'],
-        [35,'누가 우리를 그리스도의 사랑에서 끊으리요 환난이나 곤고나 박해나 기근이나 적신이나 위험이나 칼이랴'],
-        [36,'기록된 바 우리가 종일 주를 위하여 죽임을 당하게 되며 도살 당할 양 같이 여김을 받았나이다 함과 같으니라'],
-        [37,'그러나 이 모든 일에 우리를 사랑하시는 이로 말미암아 우리가 넉넉히 이기느니라'],
-        [38,'내가 확신하노니 사망이나 생명이나 천사들이나 권세자들이나 현재 일이나 장래 일이나 능력이나'],
-        [39,'높음이나 깊음이나 다른 어떤 피조물이라도 우리를 우리 주 그리스도 예수 안에 있는 하나님의 사랑에서 끊을 수 없으리라']],
+ verse:{text:'나의 형제 곧 골육의 친척을 위하여 내 자신이 저주를 받아 그리스도에게서 끊어질지라도 원하는 바로라',ref:'로마서 9:3'},
+ sermon:{title:'끊어질지라도',
+  summary:[],   // 설교 요약 문단 (비어 있으면 표시 안 함)
+  ref:'로마서 9:1-18',preacher:'한창수 목사',
+  text:[['1-2','내가 그리스도 안에서 참말을 하고 거짓말을 아니하노라 나에게 큰 근심이 있는 것과 마음에 그치지 않는 고통이 있는 것을 내 양심이 성령 안에서 나와 더불어 증언하노니'],
+        [3,'나의 형제 곧 골육의 친척을 위하여 내 자신이 저주를 받아 그리스도에게서 끊어질지라도 원하는 바로라'],
+        [4,'그들은 이스라엘 사람이라 그들에게는 양자 됨과 영광과 언약들과 율법을 세우신 것과 예배와 약속들이 있고'],
+        [5,'조상들도 그들의 것이요 육신으로 하면 그리스도가 그들에게서 나셨으니 그는 만물 위에 계셔서 세세에 찬양을 받으실 하나님이시니라 아멘']],
+  fullUrl:'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=rom&chap=9',   // 본문 전체 읽기
   version:'개역개정'},
  prayer:'예배인도자',
  hymns:{worship:'경배와 찬양팀',decision:'결단 찬양'},
- songs:['주님 큰 영광 받으소서','예수 하나님의 공의','말씀 앞에서'],   // 경배와 찬양 곡
- decisionSongs:['말씀 앞에서'],   // 결단 찬양 곡
- responsive:{title:'교독문',url:'https://blog.naver.com/philiphan7602/224492811714',   // 교독문 블로그 글 주소
+ songs:['거룩하신 하나님','이제 역전되리라','나는 주를 섬기는 것에 후회가 없습니다'],   // 경배와 찬양 곡
+ decisionSongs:[],   // 결단 찬양 곡
+ responsive:{title:'교독문 2번',url:'',   // 교독문 블로그 글 주소
   lines:[]},   // 본문을 넣으면 팝업 안에 표시: [['인도자','…'],['회중','…'],…]
  news:['매주 화요일부터 토요일까지 개인의 삶 가운데 전도를 멈추지 맙시다.',
        '12월 강서지방 교역자회의가 8일(화) 오곡교회에서 있습니다.'],
- questions:['나는 하나님을 "내가 꽉 붙들어야" 한다고 느낄 때가 언제인가요? 그 끈이 끊어질까 두려웠던 경험을 나눠 보세요.',
-            '"자기 아들을 아끼지 아니하시고 내어 주신" 하나님의 사랑(32절)이 지금 내 형편을 바라보는 눈을 어떻게 바꾸어 주나요?',
-            '승리는 고난을 피하는 것이 아니라 그 한가운데를 통과하는 것입니다. 이번 주 주님의 손에 붙들려 통과하고 싶은 일은 무엇인가요?'],
- practice:'이번 주 매일 로마서 8:39을 소리 내어 읽고, "우리를 붙들고 있는 것은 우리의 손이 아닙니다"를 기억하며 기도합시다.',
+ questions:['바울은 동족을 위해 "그리스도에게서 끊어질지라도" 원한다고 고백합니다(3절). 내가 이렇게 마음 아파하며 품고 기도하는 사람은 누구인가요?',
+            '구원이 "원하는 자로나 달음박질하는 자로" 말미암지 않고 하나님의 긍휼로 말미암는다는 말씀(16절)이 내 신앙을 어떻게 돌아보게 하나요?',
+            '대림절 둘째 주, 하나님의 긍휼을 입은 사람으로서 이번 주 복음을 전하고 싶은 한 사람을 떠올려 보세요.'],
+ practice:'이번 주 매일 로마서 9:3을 묵상하며, 아직 주님을 모르는 가족과 이웃 한 사람의 이름을 불러 기도합시다.',
 };
 /* ===== 고정 정보 ===== */
 const C={
@@ -261,8 +257,8 @@ const C={
  bank:'국민은행',acct:'459601-01-666420',
  evVideo:'https://youtu.be/KRCvBRKQuWg?si=WZohB8aCR1D1yeS3',
  youtube:'https://www.youtube.com/channel/UCyukIGbOLsH9zf8AX5Nzn6w',
- podcast:'https://blog.naver.com/philiphan7602/224496925762',
- readingVideo:'https://blog.naver.com/philiphan7602/224492955125',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
+ podcast:'',
+ readingVideo:'',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
  map:'https://map.naver.com/p/search/'+encodeURIComponent('서울 강서구 금낭화로 55 예안교회'),
  kakao:'https://open.kakao.com/o/suxp5IYi',
  card:'https://claude.ai/artifact/1oJC9fgU1eBuyjnEQHF9jH',
@@ -289,12 +285,12 @@ else if(sun.getUTCMonth()===11&&sun.getUTCDate()>=25){const s=$('season');s.text
 
 $('verse').innerHTML=`${esc(B.verse.text)}<cite>${esc(B.verse.ref)}</cite>`;
 
-const scripture=B.sermon.text.map(([n,t])=>`<sup>${n}</sup>${esc(t)}`).join(' ')+`<span class="ver">${esc(B.sermon.ref)} · ${esc(B.sermon.version)}</span>`;
+const scripture=B.sermon.text.map(([n,t])=>`<sup>${esc(n)}</sup>${esc(t)}`).join(' ')+(B.sermon.fullUrl?` <a class="full" href="${esc(B.sermon.fullUrl)}" target="_blank" rel="noopener">${esc(B.sermon.ref)} 전체 본문 읽기 ↗</a>`:'')+`<span class="ver">${esc(B.sermon.ref)} · ${esc(B.sermon.version)}</span>`;
 const rv=C.readingVideo?`<a class="rv" href="${esc(C.readingVideo)}" target="_blank" rel="noopener"><span class="pl">▶</span>성경 낭독 영상 보기 ↗</a>`:`<span class="rv soon"><span class="pl">▶</span>성경 낭독 영상 · 곧 열립니다</span>`;
 const items=[
  {t:'사도신경',who:'다같이',panel:esc(C.creed)},
  {t:'경배와 찬양',who:B.hymns.worship,songs:B.songs},
- {t:'교독문',who:'다같이',popup:'rr'},
+ {t:'교독문',who:'다같이',popup:'rr',note:B.responsive.title.replace('교독문','').trim()?B.responsive.title:''},
  {t:'기도',who:B.prayer},
  {t:'성경 낭독',who:'인도자',note:B.sermon.ref,panel:`${rv}<div class="scripture">${scripture}</div>`},
  {t:'말씀 선포',who:B.sermon.preacher,note:`${B.sermon.ref} · ${B.sermon.title}`},
@@ -303,7 +299,7 @@ const items=[
  {t:'축도',who:B.sermon.preacher}
 ];
 $('orderList').innerHTML=items.map(i=>{
- const row=`<div class="row"><span><b>${esc(i.t)}</b>${i.note?`<span class="note">${esc(i.note)}</span>`:''}${i.songs?`<ol class="songs">${i.songs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</span><span class="who">${esc(i.who)}</span></div>`;
+ const row=`<div class="row"><span><b>${esc(i.t)}</b>${i.note?`<span class="note">${esc(i.note)}</span>`:''}${i.songs&&i.songs.length?`<ol class="songs">${i.songs.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}</span><span class="who">${esc(i.who)}</span></div>`;
  if(i.popup)return `<li><button type="button" class="rowbtn" data-pop="${i.popup}">${row.replace('</b>','</b><span class="pop">팝업</span>')}</button></li>`;
  return i.panel?`<li><details><summary>${row}</summary><div class="panel">${i.panel}</div></details></li>`:`<li>${row}</li>`}).join('');
 
@@ -316,6 +312,7 @@ $('wordSub').textContent=`${B.sermon.ref} · ${B.sermon.preacher}`;
 $('sTitle').textContent=B.sermon.title;$('sRef').textContent=B.sermon.ref;
 $('wordText').innerHTML=scripture;
 $('summary').innerHTML=B.sermon.summary.map(t=>`<p>${esc(t)}</p>`).join('');
+if(!B.sermon.summary.length)$('summary').hidden=true;
 $('qList').innerHTML=B.questions.map(q=>`<li>${esc(q)}</li>`).join('');
 $('practice').textContent=B.practice;
 $('yt').href=C.youtube;
@@ -333,8 +330,8 @@ $('dShare').addEventListener('click',async()=>toast(await copy(link)?'주보 링
 
 /* 교독문 팝업 */
 const R=B.responsive;
-$('rrTitle').textContent=R.title;$('rrBlog').href=R.url;
-$('rrBody').innerHTML=R.lines.length?`<ol class="rr">${R.lines.map(([who,t])=>`<li class="${who==='회중'||who==='다같이'?'cong':'lead'}"><b>${esc(who)}</b><span>${esc(t)}</span></li>`).join('')}</ol>`:'<p class="rr-empty">이번 주 교독문은 네이버 블로그에 올려 두었습니다. 아래 버튼을 누르면 교독문이 바로 열립니다. 인도자와 회중이 한 절씩 번갈아 읽습니다.</p>';
+$('rrTitle').textContent=R.title;if(R.url)$('rrBlog').href=R.url;else $('rrBlog').style.display='none';
+$('rrBody').innerHTML=R.lines.length?`<ol class="rr">${R.lines.map(([who,t])=>`<li class="${who==='회중'||who==='다같이'?'cong':'lead'}"><b>${esc(who)}</b><span>${esc(t)}</span></li>`).join('')}</ol>`:(R.url?'<p class="rr-empty">이번 주 교독문은 네이버 블로그에 올려 두었습니다. 아래 버튼을 누르면 교독문이 바로 열립니다. 인도자와 회중이 한 절씩 번갈아 읽습니다.</p>':'<p class="rr-empty">이번 주 교독문은 <b>찬송가 뒤 교독문 2번</b>입니다. 인도자와 회중이 한 절씩 번갈아 읽습니다.</p>');
 const dlg=$('rrDlg');
 document.addEventListener('click',e=>{if(e.target.closest('[data-pop="rr"]')){try{dlg.showModal()}catch(err){dlg.setAttribute('open','')}}});
 $('rrClose').addEventListener('click',()=>dlg.close());
