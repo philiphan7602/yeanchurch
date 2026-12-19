@@ -201,7 +201,7 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
   <div class="card">
   <ol class="q" id="qList"></ol>
   <div class="box"><h3>이번 주 실천</h3><p style="margin:0" id="practice"></p></div>
-  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em id="podSub">내 백성 아니라 하던 곳에서 · 로마서 9:19-29</em><i>재생하러 가기 ↗</i></span></a>
+  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em id="podSub">열심이 있으나 · 로마서 9:30-10:15</em><i>재생하러 가기 ↗</i></span></a>
   <div class="media" style="grid-template-columns:1fr">
    <a id="yt" target="_blank" rel="noopener">담임목사 유튜브<small>설교·찬양 영상</small></a>
   </div>
@@ -227,15 +227,17 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
 /* ===== 매주 바꾸는 내용 ===== */
 const B={
  issueBase:{date:'2026-11-29',no:1},          // 이 날짜의 주보가 제 몇 호인지
- verse:{text:'너희는 내 백성이 아니라 한 그 곳에서 그들이 살아 계신 하나님의 아들이라 일컬음을 받으리라',ref:'로마서 9:26'},
- sermon:{title:'내 백성 아니라 하던 곳에서',
-  summary:['하나님이 다 정하셨다면 왜 나를 탓하시느냐는 질문을, 바울이 먼저 꺼내 놓습니다. 그리고 토기장이와 진흙 이야기를 들려줍니다. 듣기에 서늘한 비유입니다.',
-   '그러나 이 비유가 나온 예레미야 18장의 토기장이는, 물레 위에서 터진 그릇을 버리지 않고 그 흙으로 다시 빚은 분이었습니다. 운명을 못 박는 비유가 아니라 다시 빚으시는 손 이야기였습니다.',
-   '그래서 이 무서운 단락은 "이 그릇은 우리니"로 떨어집니다. 유대인만이 아니라 이방인까지 부르신 긍휼입니다. 내 백성이 아니라 불리던 바로 그 자리에서, 하나님은 우리를 당신의 자녀라 부르십니다.'],   // 설교 요약 문단 (비어 있으면 표시 안 함)
-  ref:'로마서 9:19-29',preacher:'한창수 목사',
-  text:[[25,'호세아의 글에도 이르기를 내가 내 백성 아닌 자를 내 백성이라, 사랑하지 아니한 자를 사랑한 자라 부르리라'],
-        [26,'너희는 내 백성이 아니라 한 그 곳에서 그들이 살아 계신 하나님의 아들이라 일컬음을 받으리라 함과 같으니라']],
-  fullUrl:'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=rom&chap=9',   // 본문 전체 읽기
+ verse:{text:'누구든지 주의 이름을 부르는 자는 구원을 받으리라',ref:'로마서 10:13'},
+ sermon:{title:'열심이 있으나',
+  summary:['교회에 제일 열심인 분이 제일 지쳐 있고, 어제 들어온 사람이 벌써 확신에 차 있습니다. 쫓아간 이스라엘은 이르지 못했고, 쫓지 않은 이방인이 의를 얻었습니다.',
+   '그런데 바울은 그들의 열심을 깎아내리지 않습니다. 열심은 있었으나 올바른 지식을 따른 것이 아니었습니다. 자기 의를 세우려 힘쓰는 동안, 하나님이 두신 그 돌을 딛지 않고 피해 갔던 것입니다. 문제는 속도가 아니라 방향이었습니다.',
+   '그리스도는 하늘에 올라가 모셔 올 분이 아닙니다. 말씀이 이미 우리 입에 있고 마음에 있습니다. 누구든지 주의 이름을 부르는 자는 구원을 받습니다. 그 열심이 방향을 바꾸면, 아직 듣지 못한 한 사람에게로 가는 걸음이 됩니다.'],   // 설교 요약 문단 (비어 있으면 표시 안 함)
+  ref:'로마서 9:30-10:15',preacher:'한창수 목사',
+  text:[['10:2','내가 증언하노니 그들이 하나님께 열심이 있으나 올바른 지식을 따른 것이 아니니라'],
+        ['10:9','네가 만일 네 입으로 예수를 주로 시인하며 또 하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면 구원을 받으리라'],
+        ['10:13','누구든지 주의 이름을 부르는 자는 구원을 받으리라'],
+        ['10:15','보내심을 받지 아니하였으면 어찌 전파하리요 기록된 바 아름답도다 좋은 소식을 전하는 자들의 발이여 함과 같으니라']],
+  fullUrl:'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=rom&chap=10',   // 본문 전체 읽기
   version:'개역개정'},
  prayer:'예배인도자',
  hymns:{worship:'경배와 찬양팀',decision:'결단 찬양'},
@@ -244,10 +246,10 @@ const B={
  responsive:{title:'교독문',url:'https://blog.naver.com/philiphan7602/224513542825',   // 교독문 블로그 글 주소
   lines:[]},   // 본문을 넣으면 팝업 안에 표시: [['인도자','…'],['회중','…'],…]
  news:['매주 화요일부터 토요일까지 개인의 삶 가운데 전도를 멈추지 맙시다.'],
- questions:['"하나님이 다 정하셨다면 왜 나를 탓하시느냐"(19절)처럼, 하나님께 따지고 싶었던 순간이 있었나요? 그때 내 마음은 어땠는지 나눠 보세요.',
-            '예레미야 18장의 토기장이는 터진 그릇을 버리지 않고 다시 빚으셨습니다. 내 삶에서 주님이 "다시 빚어 주신" 자리는 어디인가요?',
-            '"내 백성이 아니라" 불리던 자리에서 자녀라 불러 주신 은혜(25-26절)를 기억하며, 이번 성탄에 그 이름을 전하고 싶은 사람은 누구인가요?'],
- practice:'이번 주 매일 로마서 9:26을 읽고, 아직 "내 백성 아니라" 여겨지는 한 사람을 위해 "주여, 그도 자녀라 불러 주옵소서" 하고 기도합시다.',
+ questions:['열심히 달려왔는데 오히려 지쳐 있다고 느낀 적이 있나요? 그때 내 열심은 무엇을 향하고 있었는지 나눠 보세요.',
+            '"열심은 있었으나 올바른 지식을 따른 것이 아니었다"(10:2). 내가 내 의를 세우려 애쓰느라 피해 갔던 "하나님이 두신 그 돌"은 무엇일까요?',
+            '"누구든지 주의 이름을 부르는 자는 구원을 받으리라"(10:13). 이번 성탄, 아직 듣지 못한 한 사람에게 가는 걸음을 어떻게 내디딜 수 있을까요?'],
+ practice:'이번 주 성탄을 앞두고, 아직 복음을 듣지 못한 한 사람에게 성탄 인사와 함께 예배 초대를 전해 봅시다. "아름답도다 좋은 소식을 전하는 자들의 발이여"(10:15)',
 };
 /* ===== 고정 정보 ===== */
 const C={
@@ -256,8 +258,8 @@ const C={
  bank:'국민은행',acct:'459601-01-666420',
  evVideo:'https://youtu.be/KRCvBRKQuWg?si=WZohB8aCR1D1yeS3',
  youtube:'https://www.youtube.com/channel/UCyukIGbOLsH9zf8AX5Nzn6w',
- podcast:'https://blog.naver.com/philiphan7602/224513410396',
- readingVideo:'https://blog.naver.com/philiphan7602/224513541109',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
+ podcast:'',
+ readingVideo:'',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
  map:'https://map.naver.com/p/search/'+encodeURIComponent('서울 강서구 금낭화로 55 예안교회'),
  kakao:'https://open.kakao.com/o/suxp5IYi',
  card:'https://claude.ai/artifact/1oJC9fgU1eBuyjnEQHF9jH',
