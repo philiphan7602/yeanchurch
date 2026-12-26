@@ -201,7 +201,7 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
   <div class="card">
   <ol class="q" id="qList"></ol>
   <div class="box"><h3>이번 주 실천</h3><p style="margin:0" id="practice"></p></div>
-  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em id="podSub">열심이 있으나 · 로마서 9:30-10:15</em><i>재생하러 가기 ↗</i></span></a>
+  <a class="pod" id="podcast" target="_blank" rel="noopener"><img src="podcast.jpg" alt="예안교회 팟캐스트 표지" width="112" height="112" loading="lazy"><span><small>예안교회 팟캐스트</small><b>이번 주 말씀 듣기</b><em id="podSub">종일 손을 벌리고 · 로마서 10:16-21</em><i>재생하러 가기 ↗</i></span></a>
   <div class="media" style="grid-template-columns:1fr">
    <a id="yt" target="_blank" rel="noopener">담임목사 유튜브<small>설교·찬양 영상</small></a>
   </div>
@@ -227,16 +227,17 @@ dialog#rrDlg::backdrop{background:rgba(10,20,16,.6)}
 /* ===== 매주 바꾸는 내용 ===== */
 const B={
  issueBase:{date:'2026-11-29',no:1},          // 이 날짜의 주보가 제 몇 호인지
- verse:{text:'누구든지 주의 이름을 부르는 자는 구원을 받으리라',ref:'로마서 10:13'},
- sermon:{title:'열심이 있으나',
-  summary:['교회에 제일 열심인 분이 제일 지쳐 있고, 어제 들어온 사람이 벌써 확신에 차 있습니다. 쫓아간 이스라엘은 이르지 못했고, 쫓지 않은 이방인이 의를 얻었습니다.',
-   '그런데 바울은 그들의 열심을 깎아내리지 않습니다. 열심은 있었으나 올바른 지식을 따른 것이 아니었습니다. 자기 의를 세우려 힘쓰는 동안, 하나님이 두신 그 돌을 딛지 않고 피해 갔던 것입니다. 문제는 속도가 아니라 방향이었습니다.',
-   '그리스도는 하늘에 올라가 모셔 올 분이 아닙니다. 말씀이 이미 우리 입에 있고 마음에 있습니다. 누구든지 주의 이름을 부르는 자는 구원을 받습니다. 그 열심이 방향을 바꾸면, 아직 듣지 못한 한 사람에게로 가는 걸음이 됩니다.'],   // 설교 요약 문단 (비어 있으면 표시 안 함)
-  ref:'로마서 9:30-10:15',preacher:'한창수 목사',
-  text:[['10:2','내가 증언하노니 그들이 하나님께 열심이 있으나 올바른 지식을 따른 것이 아니니라'],
-        ['10:9','네가 만일 네 입으로 예수를 주로 시인하며 또 하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면 구원을 받으리라'],
-        ['10:13','누구든지 주의 이름을 부르는 자는 구원을 받으리라'],
-        ['10:15','보내심을 받지 아니하였으면 어찌 전파하리요 기록된 바 아름답도다 좋은 소식을 전하는 자들의 발이여 함과 같으니라']],
+ verse:{text:'순종하지 아니하고 거슬러 말하는 백성에게 내가 종일 내 손을 벌렸노라',ref:'로마서 10:21'},
+ sermon:{title:'종일 손을 벌리고',
+  summary:['전했는데 믿지 않습니다. 이사야도 그랬습니다. 주여 우리가 전한 것을 누가 믿었나이까. 바울은 여기서 변명을 하나씩 지워 갑니다.',
+   '못 들어서입니까. 그 소리가 온 땅에 퍼졌습니다. 몰라서입니까. 모세 때부터 들어 온 말입니다. 변명이 다 막히면 남는 것은 알면서 안 하는 것뿐이고, 그 자리에 우리 이름도 함께 적혀 있습니다.',
+   '그런데 바울이 마지막으로 꺼낸 말은 판결이 아니었습니다. 찾지 아니한 자들에게 찾은 바 되었다. 그리고 순종하지 아니하고 거슬러 말하는 백성에게 내가 종일 내 손을 벌렸노라. 돌아선 사람들을 향해, 하루가 다 가도록 그 자세로 계셨습니다.',
+   '믿음은 내 설득이 아니라 들음에서 납니다. 그러니 전하기를 멈추지 말되, 결과는 종일 손을 벌리고 계신 분께 맡기십시오.'],   // 설교 요약 문단 (비어 있으면 표시 안 함)
+  ref:'로마서 10:16-21',preacher:'한창수 목사',
+  text:[['16','그러나 그들이 다 복음을 순종하지 아니하였도다 이사야가 이르되 주여 우리가 전한 것을 누가 믿었나이까 하였으니'],
+        ['17','그러므로 믿음은 들음에서 나며 들음은 그리스도의 말씀으로 말미암았느니라'],
+        ['20','이사야는 매우 담대하여 내가 나를 찾지 아니한 자들에게 찾은 바 되고 내게 묻지 아니한 자들에게 나타났노라 말하였고'],
+        ['21','이스라엘에 대하여 이르되 순종하지 아니하고 거슬러 말하는 백성에게 내가 종일 내 손을 벌렸노라 하였느니라']],
   fullUrl:'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=rom&chap=10',   // 본문 전체 읽기
   version:'개역개정'},
  prayer:'예배인도자',
@@ -246,10 +247,10 @@ const B={
  responsive:{title:'교독문 3번',url:'https://blog.naver.com/philiphan7602/224513542825',   // 교독문 블로그 글 주소
   lines:[]},   // 본문을 넣으면 팝업 안에 표시: [['인도자','…'],['회중','…'],…]
  news:['매주 화요일부터 토요일까지 개인의 삶 가운데 전도를 멈추지 맙시다.'],
- questions:['열심히 달려왔는데 오히려 지쳐 있다고 느낀 적이 있나요? 그때 내 열심은 무엇을 향하고 있었는지 나눠 보세요.',
-            '"열심은 있었으나 올바른 지식을 따른 것이 아니었다"(10:2). 내가 내 의를 세우려 애쓰느라 피해 갔던 "하나님이 두신 그 돌"은 무엇일까요?',
-            '"누구든지 주의 이름을 부르는 자는 구원을 받으리라"(10:13). 이번 성탄, 아직 듣지 못한 한 사람에게 가는 걸음을 어떻게 내디딜 수 있을까요?'],
- practice:'이번 주 성탄을 앞두고, 아직 복음을 듣지 못한 한 사람에게 성탄 인사와 함께 예배 초대를 전해 봅시다. "아름답도다 좋은 소식을 전하는 자들의 발이여"(10:15)',
+ questions:['열심히 전했는데 아무 반응이 없어 낙심한 적이 있나요? "주여 우리가 전한 것을 누가 믿었나이까"(16절)라는 이사야의 탄식이 내게 어떻게 다가오나요?',
+            '"못 들어서, 몰라서"라는 변명이 다 막히면 "알면서 안 하는 것"만 남습니다. 그 자리에 적힌 내 이름 앞에서 돌아볼 것은 무엇인가요?',
+            '돌아선 사람들을 향해 "종일 손을 벌리고" 계신 하나님(21절). 결과를 그분께 맡기고 새해에도 계속 말씀을 전하고 싶은 사람은 누구인가요?'],
+ practice:'이번 주 한 해를 마무리하며, 아직 믿지 않는 한 사람을 위해 매일 기도하고 "믿음은 들음에서 난다"(17절)는 말씀을 붙들고 새해 인사와 함께 말씀 한 구절을 전해 봅시다.',
 };
 /* ===== 고정 정보 ===== */
 const C={
@@ -258,8 +259,8 @@ const C={
  bank:'국민은행',acct:'459601-01-666420',
  evVideo:'https://youtu.be/KRCvBRKQuWg?si=WZohB8aCR1D1yeS3',
  youtube:'https://www.youtube.com/channel/UCyukIGbOLsH9zf8AX5Nzn6w',
- podcast:'https://blog.naver.com/philiphan7602/224522876094',
- readingVideo:'https://blog.naver.com/philiphan7602/224522884104',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
+ podcast:'',
+ readingVideo:'',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
  map:'https://map.naver.com/p/search/'+encodeURIComponent('서울 강서구 금낭화로 55 예안교회'),
  kakao:'https://open.kakao.com/o/suxp5IYi',
  card:'https://claude.ai/artifact/1oJC9fgU1eBuyjnEQHF9jH',
@@ -282,7 +283,7 @@ const xmas=new Date(Date.UTC(sun.getUTCFullYear(),11,25));
 const adv1=new Date(xmas-(((xmas.getUTCDay()+6)%7)+1+21)*864e5);
 const w=Math.round((sun-adv1)/(7*864e5));
 if(w>=0&&w<4){const s=$('season');s.textContent=`대림절 ${['첫째','둘째','셋째','넷째'][w]} 주일`;s.hidden=false}
-else if(sun.getUTCMonth()===11&&sun.getUTCDate()>=25){const s=$('season');s.textContent='성탄절기';s.hidden=false}
+else if(sun.getUTCMonth()===11&&sun.getUTCDate()>=25){const s=$('season');s.textContent='성탄 후 첫째 주일';s.hidden=false}
 
 $('verse').innerHTML=`${esc(B.verse.text)}<cite>${esc(B.verse.ref)}</cite>`;
 
