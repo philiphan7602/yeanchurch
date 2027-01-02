@@ -244,7 +244,7 @@ const B={
  hymns:{worship:'경배와 찬양팀',decision:'결단 찬양'},
  songs:['거룩하신 하나님','이제 역전되리라','나는 주를 섬기는 것에 후회가 없습니다'],   // 경배와 찬양 곡
  decisionSongs:['나는 주를 섬기는 것에 후회가 없습니다'],   // 결단 찬양 곡
- responsive:{title:'교독문 4번',url:'https://blog.naver.com/philiphan7602/224531426188',   // 교독문 블로그 글 주소
+ responsive:{title:'교독문 5번',url:'https://blog.naver.com/philiphan7602/224540364841',   // 교독문 블로그 글 주소
   lines:[]},   // 본문을 넣으면 팝업 안에 표시: [['인도자','…'],['회중','…'],…]
  news:['매주 화요일부터 토요일까지 개인의 삶 가운데 전도를 멈추지 맙시다.'],
  questions:['열심히 전했는데 아무 반응이 없어 낙심한 적이 있나요? "주여 우리가 전한 것을 누가 믿었나이까"(16절)라는 이사야의 탄식이 내게 어떻게 다가오나요?',
@@ -259,8 +259,8 @@ const C={
  bank:'국민은행',acct:'459601-01-666420',
  evVideo:'https://youtu.be/KRCvBRKQuWg?si=WZohB8aCR1D1yeS3',
  youtube:'https://www.youtube.com/channel/UCyukIGbOLsH9zf8AX5Nzn6w',
- podcast:'https://blog.naver.com/philiphan7602/224531421055',
- readingVideo:'https://blog.naver.com/philiphan7602/224531424105',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
+ podcast:'https://blog.naver.com/philiphan7602/224539309444',
+ readingVideo:'https://blog.naver.com/philiphan7602/224539370444',            // 성경 낭독 영상 링크 (비어 있으면 '곧 열립니다')
  map:'https://map.naver.com/p/search/'+encodeURIComponent('서울 강서구 금낭화로 55 예안교회'),
  kakao:'https://open.kakao.com/o/suxp5IYi',
  card:'https://claude.ai/artifact/1oJC9fgU1eBuyjnEQHF9jH',
@@ -284,6 +284,7 @@ const adv1=new Date(xmas-(((xmas.getUTCDay()+6)%7)+1+21)*864e5);
 const w=Math.round((sun-adv1)/(7*864e5));
 if(w>=0&&w<4){const s=$('season');s.textContent=`대림절 ${['첫째','둘째','셋째','넷째'][w]} 주일`;s.hidden=false}
 else if(sun.getUTCMonth()===11&&sun.getUTCDate()>=25){const s=$('season');s.textContent='성탄 후 첫째 주일';s.hidden=false}
+else if(sun.getUTCMonth()===0&&sun.getUTCDate()<=7){const s=$('season');s.textContent='새해 첫 주일';s.hidden=false}
 
 $('verse').innerHTML=`${esc(B.verse.text)}<cite>${esc(B.verse.ref)}</cite>`;
 
